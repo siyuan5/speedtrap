@@ -1,0 +1,128 @@
+			      EE 109  - Fall 2025
+				  Speed Trap
+
+
+Checkpoint 1:
+
+1.  Splash screen with your name shown at start.
+
+2.  Sensors start and stop timing.
+
+3.  If a measurement is started but not completed after 4 sec, the measurement
+    is terminated and a message shown on the LCD.
+
+4.  Elapsed time and speed displayed properly.  The elapsed time is shown to 1
+    ms precision and the calculation of the speed based on the time delay
+    between the sensors is correct and is shown to a precision of 0.1 cm/sec.
+
+5.  The LED timing indicator operates properly, going on at the start of a
+    timing event and off when it is complete.
+
+Checkpoint 2:
+
+1.  Buttons select which speed limit to change, indicated on LCD.
+
+2.  Rotary encoder can adjust speed limits between 1 and 99 cm/sec.
+
+3.  Speed limits stored in EEPROM and retrieved when restarted.
+
+4.  RGB LED shows if speed below, above or within limits.
+
+5.  Buzzer sounds warning if 3 consecutive speeds out of range.
+
+3.  Servo motor adjusts the indicator to point at correct speed.
+
+
+Review Question 1 (Cost Analysis):
+
+Assume we are building 1000 units of this system.  Use the provided part
+numbers (see the webpage) and the digikey.com or jameco.com website to find the
+total **cost per unit** (again assume we build a quantity of 1000 units) for
+these speed traps.  Itemize the part costs (list each part and its unit cost
+when bought in units of 1000) and then show the final cost per unit below.
+Note: You only need to price the components used in the project (not all the
+components in your lab kit.  Also, you do not need to account for the cost of
+the circuit board or wires. In a real environment we would manufacture a PCB
+(Printed Circuit Board). As an optional task, you can search online for PCB
+manufacturers and what the costs and options are in creating a PCB.
+
+
+Arduino Uno, can buy in 250 units max, so need 4 batches of 250 units to make 1000 units of speed trap. $23.6
+
+LCD Shield. $9.90
+
+Resistors 240 Ohms $0.01448*2 = $0.02896
+
+Resistors 680 Ohms $0.01448*3 = $0.04344
+
+Resistors 1.5k Ohms $0.01448*2 = $0.02896
+
+Push Buttons $1.95*2 = $3.9
+
+Yellow LED $0.08571
+
+Rotary Encoder $2.24239
+
+Knob $0.65
+
+Buzzer $0.41629
+
+Servo Motor $5.95
+
+Nand Gate $0.40223
+
+RGB LED $8.99
+
+White LED $0.28648*2 = $0.57296
+
+Phototransistor $0.208*2 = $0.416
+
+
+Total cost per unit: $57.22694
+
+
+Review Question 2 (Health/Safety/Reliability)
+
+Assume this system was to be sold to consumers for use at their home.
+
+Considering reliability, health, and safety...
+
+ - What scenarios might you suggest testing (considering both HW and SW) 
+    before releasing the product for use? 
+
+Test this whole thing in various lighting environments. Bright light might affect the reading of the phototransistors
+
+Test with various power sources, make sure the speed trap doesn't use excessive amount of power
+
+Test what happens if the two sensors are triggered at basically the same time.
+
+Test durability, if the product is carried around a lot, does it require fixing, pushing in wires etc.
+
+Test for safety, are children at risk for being electricuted
+
+
+
+ - How might you make your design more reliable? By reliability we don't just
+   mean keeping it running correctly (though you should consider that), but
+   also how you can detect that a connected component has failed to gracefully
+   handle such situations.  You can consider both HW and SW points of failure,
+   issues related to the operational environment, etc. and how to mitigate
+   those cases.
+
+If the sensors are blocked for an excessive amount of time or that the phototransistor is broken, meaning we cannot start to use this speed trap. But we also cannot reliably tell the difference between these two situations. So we display on LCD "Either sensors are blocked, or phototransistor broken"
+
+Also to make the design more reliable, use paper to wrap around the phototransistor to make sure it is not accepting too much outside light. 
+
+Fix the sensors and transistor positions so they are always the same distance to each other to ensure reliable reading
+
+On starting the speed trap, instead of moving straight to 0, move around a little bit to demonstrate that the motor is working. Say to 25, 75, 100, then back to 0.
+
+Check for rotary encoder malfunction by watching out for imposssible state transitions. If this happens display on LED "replace rotary encoder"
+
+
+
+
+
+
+
+
